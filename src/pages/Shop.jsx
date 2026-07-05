@@ -1,4 +1,5 @@
 import Footer from "../components/footer";
+import Card from "../components/card";
 import product from "../data/product";
 
 function Shop({ cart, setCart }) {
@@ -28,56 +29,28 @@ function Shop({ cart, setCart }) {
             SHOP
           </p>
 
-          <h1 className="mt-6 text-4xl font-light">
+          <h1 className="mt-6 text-3xl font-light md:text-4xl">
             Freshly roasted
             <br />
             for slow mornings.
           </h1>
 
-          <p className="mx-auto mt-8 max-w-2xl leading-8 text-neutral-400">
+          <p className="mx-auto mt-8 max-w-2xl text-sm leading-7 text-neutral-400 md:text-base md:leading-8">
             Discover our collection of specialty coffees, roasted in small
             batches and crafted with care.
           </p>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-3">
-            {product.map((singleProduct) => (
-              <div
-                key={singleProduct.id}
-                className="group flex min-h-[620px] flex-col border border-neutral-800 p-6 text-center transition-all duration-500 hover:-translate-y-1 hover:border-white"
-              >
-                <p className="mb-4 font-mono text-[10px] tracking-[0.35em] text-neutral-500">
-                  SMALL BATCH
-                </p>
-
-                <img
-                  src={singleProduct.image}
-                  alt={singleProduct.name}
-                  className="mx-auto mb-8 h-64 w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                />
-
-                <h2 className="text-2xl font-light transition-colors duration-300 group-hover:text-neutral-200">
-                  {singleProduct.name}
-                </h2>
-
-                <p className="mx-auto mt-4 min-h-[84px] max-w-xs text-sm leading-7 text-neutral-400">
-                  {singleProduct.description}
-                </p>
-
-                <p className="mt-8 font-mono text-base tracking-wider">
-                  €{singleProduct.price.toFixed(2)}
-                </p>
-
-                <button
-                  onClick={() => addToCart(singleProduct)}
-                  className="mx-auto mt-auto border border-neutral-700 px-8 py-3 font-mono text-xs tracking-[0.25em] transition-all duration-300 hover:border-white hover:bg-white hover:text-black"
-                >
-                  ADD TO CART
-                </button>
-              </div>
-            ))}
+          <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3 md:gap-8">
+         {product.map((singleProduct) => (
+          <Card
+            key={singleProduct.id}
+            product={singleProduct}
+            addToCart={addToCart}
+         />
+         ))}
           </div>
 
-          <div className="mx-auto mt-24 max-w-5xl border-t border-neutral-800" />
+          <div className="mx-auto mt-16 max-w-5xl border-t border-neutral-800 md:mt-24" />
         </div>
       </div>
 

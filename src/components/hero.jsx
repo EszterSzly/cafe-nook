@@ -10,14 +10,14 @@ function hero() {
             Berlin · Small Batch Roastery 
           </p>
 
-          <h1 className="text-5xl font-light leading-tight tracking-tight sm:text-20xl">
+          <h1 className="text-2xl font-light leading-tight tracking-tight md:text-5xl">
             Freshly roasted coffee for
             <span className="block text-neutral-300 transition duration-300 hover:text-white">
               slow mornings.
             </span>
           </h1>
 
-          <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-neutral-400">
+          <p className="mx-auto mt-8 max-w-2xl text-base leading-7 text-neutral-400 md:text-lg md:leading-8">
             Specialty coffee, fresh pastries and roasted beans from Café Nook.
           </p>
 

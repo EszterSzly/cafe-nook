@@ -1,6 +1,7 @@
 import Footer from "../components/footer";
 import { Link } from "react-router-dom";
 
+
 function Cart({ cart, setCart }) {
   const total = cart.reduce(
     (sum, product) => sum + product.price * product.quantity,
@@ -37,11 +38,14 @@ function Cart({ cart, setCart }) {
     <main className="flex min-h-screen flex-col bg-black text-white">
       <div className="flex-1 px-6 pt-32 pb-40">
         <div className="mx-auto max-w-5xl text-center">
-          <p className="font-mono text-xs tracking-[0.35em] text-neutral-500">
-            CART
-          </p>
 
-          <h1 className="mt-6 text-4xl font-light">Your Cart</h1>
+        <p className="font-mono text-xs tracking-[0.35em] text-neutral-500">
+            CART
+        </p>
+
+        <h1 className="mt-6 text-3xl font-light md:text-4xl">
+            Your Cart
+        </h1>
 
           {cart.length === 0 ? (
             <div className="mt-10 mb-40">
@@ -117,11 +121,18 @@ function Cart({ cart, setCart }) {
                 </div>
               ))}
 
-              <div className="mt-12 border-t border-neutral-800 pt-8 text-right">
-                <p className="font-mono text-lg">
-                  Total: €{total.toFixed(2)}
-                </p>
-              </div>
+            <div className="mt-12 border-t border-neutral-800 pt-8 text-center md:text-right">
+            <p className="font-mono text-base md:text-lg">
+                Total: €{total.toFixed(2)}
+            </p>
+
+            <Link
+                to="/checkout"
+                className="mt-8 inline-block border border-white px-8 py-4 font-mono text-sm tracking-[0.25em] transition-all duration-300 hover:bg-white hover:text-black"
+            >
+                CHECKOUT
+            </Link>
+            </div>
             </div>
           )}
         </div>

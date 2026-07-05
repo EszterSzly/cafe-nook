@@ -8,6 +8,7 @@ import Roastery from "./pages/Roastery";
 import Reserve from "./pages/Reserve";
 import Cart from "./pages/Cart";
 import Shop from "./pages/Shop";
+import Checkout from "./pages/Checkout";
 
 function App() {
   const [cart, setCart] = useState([]);
@@ -50,6 +51,19 @@ function App() {
         />
       }
     />
+
+    <Route
+  path="/cart"
+  element={
+    <Cart
+      cart={cart}
+      setCart={setCart}
+    />
+  }
+/>
+
+<Route path="/checkout" element={<Checkout />} />
+
   </Routes>
     </main>
   );

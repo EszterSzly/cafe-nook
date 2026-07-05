@@ -5,7 +5,7 @@ function Footer() {
 
         <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
 
-          <div>
+          <div className="text-center md:text-left">
             <h2 className="font-mono text-sm uppercase tracking-[0.35em] text-white">
               Café Nook
             </h2>
@@ -31,7 +31,7 @@ function Footer() {
 
         </div>
 
-        <div className="mt-10">
+        <div className="mt-10 text-center md:text-left">
           <p className="font-mono text-[10px] tracking-[0.35em] text-neutral-600">
             © 2026 Café Nook
           </p>
