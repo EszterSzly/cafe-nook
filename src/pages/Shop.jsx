@@ -1,8 +1,17 @@
 import Footer from "../components/footer";
 import Card from "../components/card";
-import product from "../data/product";
+import { useState, useEffect } from "react";
 
 function Shop({ cart, setCart }) {
+  const [product, setProduct] = useState([]);
+  
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/api/products/")
+      .then((response) => response.json())
+      .then((data) => setProduct(data))
+      .catch((error) => console.error("Error:", error));
+  }, []);
+
   function addToCart(selectedProduct) {
     const existingProduct = cart.find(
       (item) => item.id === selectedProduct.id
@@ -58,5 +67,4 @@ function Shop({ cart, setCart }) {
     </main>
   );
 }
-
 export default Shop;
